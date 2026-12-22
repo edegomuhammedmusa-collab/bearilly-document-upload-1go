@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+:root { font-family: 'DM Sans', sans-serif; color: #101b32; background: #f7f5ef; font-synthesis: none; text-rendering: optimizeLegibility; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+button { font: inherit; }
+.page-shell { min-height: 100vh; display: flex; flex-direction: column; background: radial-gradient(ellipse at 78% 8%, rgba(215,243,106,.18), transparent 32%), #f7f5ef; }
+.topbar { height: 76px; border-bottom: 1px solid #e7e5dd; display: flex; align-items: center; justify-content: space-between; padding: 0 max(6vw,24px); }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #101b32; font-size: 15px; letter-spacing: -.5px; }
+.brand-mark { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 9px; background: #101b32; color: #d7f36a; font-weight: 700; font-size: 19px; }
+.preview-tag,.eyebrow,.step-number,.step-row small,.step-current,.completion,footer { font-size: 10px; letter-spacing: 1.4px; font-weight: 700; }
+.preview-tag { color: #65705a; border: 1px solid #dce3c6; border-radius: 30px; padding: 8px 12px; }
+.content { width: min(100% - 40px,680px); margin: 64px auto 76px; }
+.eyebrow { display: flex; align-items: center; gap: 10px; color: #718096; }
+.eyebrow-line { width: 24px; height: 2px; background: #b6ce5a; }
+h1 { font-size: clamp(42px,7vw,66px); line-height: 1.02; letter-spacing: -2.7px; margin: 20px 0 16px; font-weight: 600; }
+h1 em { font-family: 'Playfair Display',serif; font-weight: 500; color: #657b27; }
+.intro { font-size: 15px; line-height: 1.7; color: #718096; max-width: 470px; margin: 0 0 38px; }
+.step-row { display: flex; align-items: center; gap: 14px; border-top: 1px solid #e7e5dd; padding: 18px 0 16px; }
+.step-number { color: #87964d; font-size: 12px; }
+.step-row strong { font-size: 14px; display: block; }
+.step-row small { display: block; color: #9aa1a7; font-size: 9px; margin-top: 4px; }
+.step-current { margin-left: auto; color: #87964d; font-size: 9px; }
+.dropzone { border: 1.5px dashed #c9cbbd; background: rgba(255,255,255,.58); border-radius: 15px; min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px; text-align: center; transition: .2s; }
+.dropzone.is-dragging { border-color: #8ba52f; background: #f1f7dc; }
+.upload-icon { width: 52px; height: 52px; border-radius: 15px; background: #edf2d9; color: #657b27; display: grid; place-items: center; margin-bottom: 13px; }
+.dropzone h2 { font-size: 16px; margin: 0 0 6px; }
+.dropzone p { font-size: 13px; color: #718096; margin: 0; }
+.text-button { border: 0; background: none; color: #607b1d; text-decoration: underline; font: inherit; font-weight: 700; padding: 0; cursor: pointer; }
+.file-hint { font-size: 10px; color: #9aa1a7; margin-top: 17px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+.list-heading { display: flex; align-items: end; justify-content: space-between; margin: 32px 0 14px; }
+.list-heading h2 { font-size: 16px; margin: 0; }
+.list-heading p { font-size: 11px; color: #89929c; margin: 5px 0 0; }
+.count { display: inline-grid; place-items: center; min-width: 21px; height: 21px; border-radius: 20px; background: #e9edda; color: #657b27; font-size: 11px; margin-left: 5px; }
+.completion { color: #8c969b; font-size: 9px; }
+.empty-state { border: 1px solid #e7e5dd; background: rgba(255,255,255,.45); border-radius: 12px; padding: 24px; display: flex; align-items: center; justify-content: center; gap: 10px; color: #92999e; font-size: 12px; }
+.file-list { display: grid; gap: 9px; }
+.file-card { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid #ecebe5; border-radius: 12px; padding: 13px; }
+.file-icon { width: 39px; height: 39px; flex: 0 0 39px; border-radius: 10px; background: #f1f3e8; color: #758b35; display: grid; place-items: center; }
+.file-info { min-width: 0; flex: 1; }
+.file-title { font-size: 12px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file-meta { font-size: 10px; color: #92999e; margin-top: 4px; }
+.file-meta span { padding: 0 3px; }
+.progress-track { height: 4px; background: #eef0e8; border-radius: 10px; margin-top: 9px; overflow: hidden; }
+.progress-fill { height: 100%; background: #b4ce56; border-radius: 10px; transition: width .16s; }
+.progress-fill.is-complete { background: #758b35; }
+.status-pill { font-size: 10px; color: #8a9297; display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+.status-pill.completed { color: #617b25; }
+.status-pill.uploading { color: #9a792e; }
+.status-pill.failed { color: #b34e43; }
+.remove-button { border: 0; background: transparent; color: #a1a6a8; cursor: pointer; padding: 5px; display: grid; place-items: center; }
+.remove-button:hover { color: #a33f38; }
+.notice { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: #f2f4e8; border-radius: 9px; color: #687a36; font-size: 11px; margin-bottom: 12px; }
+.actions { display: flex; gap: 10px; margin-top: 22px; }
+.upload-button,.continue-button { height: 47px; border-radius: 9px; padding: 0 17px; display: flex; align-items: center; justify-content: center; gap: 9px; font: 600 12px 'DM Sans',sans-serif; cursor: pointer; }
+.upload-button { border: 1px solid #d9ddc9; background: #fff; color: #34421c; }
+.continue-button { margin-left: auto; border: 1px solid #101b32; background: #101b32; color: #fff; min-width: 142px; }
+.continue-button:disabled,.upload-button:disabled { opacity: .42; cursor: not-allowed; }
+.fine-print { text-align: center; color: #9ba1a2; font-size: 10px; line-height: 1.6; margin: 18px 0 0; }
+footer { margin-top: auto; border-top: 1px solid #e7e5dd; padding: 20px max(6vw,24px); display: flex; justify-content: space-between; color: #a0a59c; font-size: 9px; }
+@media (max-width:560px) {
+  .topbar { height: 64px; }
+  .content { margin: 43px auto 55px; }
+  .intro { font-size: 14px; }
+  .dropzone { min-height: 205px; padding: 20px; }
+  .file-card { gap: 8px; padding: 10px; }
+  .file-icon { width: 34px; height: 34px; flex-basis: 34px; }
+  .status-pill { font-size: 9px; }
+  .remove-button { padding: 3px; }
+  .actions { flex-direction: column; }
+  .upload-button,.continue-button { width: 100%; margin: 0; }
+  .completion { font-size: 8px; }
+  footer { font-size: 8px; letter-spacing: 1px; }
+}
